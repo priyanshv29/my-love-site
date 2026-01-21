@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #fff;
+  overflow-x: hidden;
+  background: black;
+}
+
+/* 🌌 BACKGROUND */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url("stars.gif") repeat;
+  animation: move 100s linear infinite;
+  z-index: -2;
+  opacity: 0.5;
+}
+
+@keyframes move {
+  from { background-position: 0 0; }
+  to { background-position: -2000px 2000px; }
+}
+
+/* 📦 BOX */
+.box {
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 90%;
+  margin: 40px auto;
+  box-shadow: 0 0 25px rgba(255,0,120,0.5);
+  color: #333;
+}
+
+/* SCREENS */
+.screen { display: none; min-height: 100vh; padding: 40px 15px; }
+.active { display: block; animation: fade 1s ease; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* BUTTON */
+.btn {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  box-shadow: 0 0 15px rgba(255,77,109,0.7);
+}
+
+/* IMAGES */
+img {
+  width: 100%;
+  max-width: 250px;
+  border-radius: 20px;
+  margin: 10px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-width: 500px;
+  margin: auto;
+}
+
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ❤️ HEARTS */
+.heart {
+  position: fixed;
+  bottom: 0;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* 🎈 BALLOONS */
+.balloon {
+  position: fixed;
+  bottom: -100px;
+  font-size: 40px;
+  animation: fly 6s linear forwards;
+}
+
+@keyframes fly {
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* 💌 ENVELOPE */
+.envelope {
+  width: 220px;
+  height: 140px;
+  background: #ff4d6d;
+  margin: 40px auto;
+  position: relative;
+  cursor: pointer;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.envelope .flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #ff85a1;
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.letter {
+  background: #fff;
+  color: #333;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: -100px;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+.letter.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ⌨️ TYPING */
+.typing { font-size: 22px; font-weight: bold; min-height: 60px; }
+
+/* 🎀 TORAN */
+.toran { max-width: 300px; margin: 20px auto; }
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen active">
+  <div class="box">
+    <div class="typing" id="type1"></div>
+    <button class="btn" onclick="next(2)">Next</button>
+  </div>
+</div>
+
+<div id="s2" class="screen">
+  <div class="box">
+    <div class="typing" id="type2"></div>
+    <button class="btn" onclick="next(3)">Next</button>
+  </div>
+</div>
+
+<div id="s3" class="screen">
+  <div class="box">
+    <div class="typing" id="type3"></div>
+    <button class="btn" onclick="next(4)">Yes!</button>
+  </div>
+</div>
+
+<div id="s4" class="screen">
+  <div class="box">
+    <h2>Let’s play some music 🎵</h2>
+    <button class="btn" onclick="playMusic()">Play Music</button>
+  </div>
+</div>
+
+<div id="s5" class="screen">
+  <div class="box">
+    <h2>Now let’s decorate 💖</h2>
+    <button class="btn" onclick="decorate()">Decorate</button>
+  </div>
+</div>
+
+<div id="s6" class="screen">
+  <div class="box">
+    <img class="toran" src="banner.jpg">
+    <h2>Time to cut the cake 🎂</h2>
+    <img src="cake.jpg">
+    <button class="btn" onclick="next(7)">Cut Cake</button>
+  </div>
+</div>
+
+<div id="s7" class="screen">
+  <div class="box">
+    <h2>💖 I loveee youuu soo muchh darling 💕🥹🫶🏻</h2>
+    <img src="pic10.jpg">
+  </div>
+  <button class="btn" onclick="next(8)">Open My Letter 💌</button>
+</div>
+
+<!-- 💌 ENVELOPE LETTER -->
+<div id="s8" class="screen">
+  <div class="box">
+    <h1>💌 For My Sweetheart 💖</h1>
+
+    <div class="envelope" onclick="openLetter()">
+  <div class="flap"></div>
+</div>
+
+<div class="letter" id="letter">
+  <p>
+Happpyyyyy birthdayyy mariii jaaannn mari cutie pie mari alibaaa 🫠🥹🥹🥹🧿🧿🫂🫶🏻🫂❤️❤️...  
+love youuu soooo muchhhhhhh JAAANNNNN 😭❤️‍🩹🥹😚😚......  
+yaaa saal tumhare liya bohutt he masttt orrrr hasin hoo 🥹😚😭❤️‍🩹  
+<br><br>
+Aj bas tumhare birthday nhi haa 🥹....  
+it's the day the world became moree beutiful ❤️‍🩹🤌🏻🫂🧿  
+<br><br>
+You are my sunshine 🫠❣️  
+my happiness 😊  
+my heart ❤️  
+and my favourite person in the whole universe 😭🥹🧿🫂  
+<br><br>
+I am so lucky to have you mari jaann ❤️🫠  
+Mari cutie pie 🩷🧿  
+<br><br>
+I promise ma tumhare dhyan rakhuga hamesha 🫂❤️🧿  
+Make you smile everyday ☺️💕🥹  
+And love youuu moreee and more forever ♾️🫠🫀😚  
+<br><br>
+All your dreams come true mari sweetheart 🫀🫠🥹💕  
+Once again 🫂  
+<br><br>
+Happy birthday my better half ❤️🫶🏻🩷🫀  
+Forever yours ♾️😚  
+<br>
+I love you sooooooooo muchhhhhh sweetheart ☺️🧿🫀🩷🫶🏻❤️
+  </p>
+</div>
+
+  </div>
+
+  <div class="grid">
+    <img src="pic1.jpg">
+    <img src="pic2.jpg">
+    <img src="pic3.jpg">
+    <img src="pic4.jpg">
+    <img src="pic5.jpg">
+    <img src="pic6.jpg">
+    <img src="pic7.jpg">
+    <img src="pic8.jpg">
+    <img src="pic10.jpg">
+    <img src="pic11.jpg">
+    <img src="pic12.jpg">
+  </div>
+</div>
+
+<script>
+function next(n) {
+  document.querySelector(".active").classList.remove("active");
+  document.getElementById("s" + n).classList.add("active");
+}
+
+function playMusic() {
+  document.getElementById("music").play();
+  next(5);
+}
+
+function decorate() {
+  for (let i = 0; i < 30; i++) {
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.innerHTML = "🎈";
+    b.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 6000);
+  }
+  next(6);
+}
+
+/* ❤️ HEARTS */
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 300);
+
+/* ⌨️ TYPING */
+function typeText(id, text, speed=50) {
+  let i = 0;
+  let el = document.getElementById(id);
+  let interval = setInterval(() => {
+    el.innerHTML += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, speed);
+}
+
+typeText("type1", "✨ It’s Your Special Day ✨");
+typeText("type2", "I made something special for you ❤️");
+typeText("type3", "Do you want to see it? 😏");
+
+/* 💌 OPEN LETTER */
+function openLetter() {
+  const envelope = document.querySelector(".envelope");
+  const letter = document.getElementById("letter");
+
+  envelope.classList.add("open");
+  setTimeout(() => {
+    letter.classList.add("show");
+  }, 500);
+}
+</script>
+
+</body>
+</html>
